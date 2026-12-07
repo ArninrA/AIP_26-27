@@ -98,9 +98,9 @@ function func() {
 	};
 }
 
-let result = func();
-console.log(result);
-console.log(result());
+let resulti = func();
+console.log(resulti);
+console.log(resulti());
 
 //----------------------------------------------------------
 
@@ -128,7 +128,7 @@ function funcke() {
 	};
 }
 
-console.log(func()()());
+console.log(funcke()()());
 
 //------------------------------------------------------------
 
@@ -142,3 +142,50 @@ console.log(func(1)(2));
 
 //------------------------------------------------------------
 
+function each(arr, callback) {
+	let resultu = [];
+
+	for (let elem of arr) {
+		resultu.push(callback(elem));
+	}
+
+	return resultu;
+}
+
+let resultu = each([1, 2, 3, 4, 5], function (num) {
+	return num ** 2;
+});
+
+console.log(resultu);
+
+function square(num) {
+	return num ** 2;
+}
+
+resultu = each([1, 2, 3, 4, 5], square);
+
+console.log(resultu);
+
+//-----------------------------------------------------------
+
+let func51 = function (num1, num2) {
+	let result = num1 * num2;
+	return result;
+}
+
+let func52 = (num1, num2) => {
+	let result = num1 * num2;
+	return result;
+}
+
+let func53 = (num1, num2) => num1 * num2;
+
+let func54 = num1 => num1 ** 4;
+
+let func55 = () => console.log("rokkk");
+
+//----------------------------------------------------------
+
+let resultut = each([1, 2, 3, 4, 5], elem => elem ** 2);
+
+console.log(resultut);
